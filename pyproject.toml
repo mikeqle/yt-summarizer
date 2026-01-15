@@ -9,3 +9,6 @@ dependencies = [
     "python-dotenv>=1.2.1",
     "youtube-transcript-api>=1.2.3",
 ]
+
+[project.scripts]
+yt-summarize = "main:main"
