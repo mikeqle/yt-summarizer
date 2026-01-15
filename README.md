@@ -30,11 +30,30 @@ echo "OPENAI_API_KEY=your_api_key_here" > .env
 ```
 
 3. Install the package as a CLI tool:
+
+**Option A: Install globally (recommended)**
 ```bash
 uv pip install -e .
 ```
 
 This installs the package in editable mode, making the `yt-summarize` command available globally in your terminal.
+
+**Option B: Use shell alias**
+
+Alternatively, you can create a shell alias without installing the package:
+
+```bash
+# For bash/zsh, add to ~/.bashrc or ~/.zshrc:
+alias yt-summarize='uv run python <path-to-folder>/main.py'
+
+# Or use the current directory if already in the project:
+alias yt-summarize='uv run python main.py'
+```
+
+After adding the alias, reload your shell configuration:
+```bash
+source ~/.bashrc  # or ~/.zshrc for zsh
+```
 
 ## Usage
 
