@@ -22,7 +22,7 @@ Requires `OPENAI_API_KEY` in `.env` file.
 ## Architecture
 
 Two entry points:
-- `main.py` - Full pipeline: fetches YouTube transcript → sends to OpenAI GPT-4o-mini for summarization
+- `main.py` - Full pipeline: fetches YouTube transcript → sends to OpenAI GPT-5-mini for summarization
 - `transcript-grabber.py` - Transcript extraction only (text or JSON output)
 
 Both scripts accept YouTube URLs (various formats) or raw video IDs as input.

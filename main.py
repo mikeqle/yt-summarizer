@@ -54,26 +54,30 @@ def format_transcript(transcript):
     return " ".join(snippet.text.replace('\n', ' ') for snippet in transcript.snippets)
 
 
-def summarize_with_openai(text, model="gpt-4o-mini"):
+def summarize_with_openai(text, model="gpt-5-mini"):
     """Send transcript to OpenAI for summarization."""
     client = OpenAI()
 
-    response = client.chat.completions.create(
-        model=model,
-        messages=[
-            {
-                "role": "system",
-                "content": "You are a helpful assistant that summarizes YouTube video transcripts. Provide a clear, concise summary that captures the main points, key insights, and important details from the video."
-            },
-            {
-                "role": "user",
-                "content": f"Please summarize the following YouTube video transcript:\n\n{text}"
-            }
-        ],
-        max_tokens=1000
-    )
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are a helpful assistant that summarizes YouTube video transcripts. Provide a clear, concise summary that captures the main points, key insights, and important details from the video."
+                },
+                {
+                    "role": "user",
+                    "content": f"Please summarize the following YouTube video transcript:\n\n{text}"
+                }
+            ],
+            max_completion_tokens=1000
+        )
 
-    return response.choices[0].message.content
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error calling OpenAI API: {e}")
+        return None
 
 
 def main():
@@ -102,7 +106,11 @@ def main():
     summary = summarize_with_openai(transcript_text)
 
     print("\n--- Summary ---")
-    print(summary)
+    if summary:
+        print(summary)
+    else:
+        print("Failed to generate summary.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
